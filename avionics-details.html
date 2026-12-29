@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Avionics Guide | Nikhil M Kumar</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#071629;
+    --blue:#123b63;
+    --cyan:#00c2ff;
+    --gold:#ffc857;
+}
+html { scroll-behavior:smooth; }
+body {
+    background:#edf3f9;
+    color:#203247;
+    font-family:Arial,sans-serif;
+}
+.navbar {
+    background:#061426;
+    box-shadow:0 4px 18px #0007;
+}
+.navbar-brand {
+    color:var(--gold)!important;
+    font-weight:900;
+    text-shadow:0 2px 8px #00aaff88;
+}
+.nav-link { color:white!important; }
+.nav-link:hover { color:var(--gold)!important; }
+
+.hero-detail {
+    padding:95px 20px;
+    text-align:center;
+    color:white;
+    background:
+    linear-gradient(120deg,#061426f2,#123b63d9),
+    url("https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-detail h1 {
+    font-size:clamp(2.4rem,5vw,4.5rem);
+    font-weight:900;
+    text-shadow:3px 4px 10px #000;
+}
+.section-heading {
+    color:#0b3154;
+    font-weight:900;
+    text-shadow:1px 2px 4px #7894aa66;
+    margin-bottom:20px;
+}
+.system-card {
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    height:100%;
+    border:1px solid #dce7f1;
+    box-shadow:0 8px 22px #09294b18;
+    transition:.3s;
+}
+.system-card:hover {
+    transform:translateY(-6px);
+    box-shadow:0 15px 30px #09294b30;
+}
+.system-card h4 {
+    color:#087db5;
+    font-weight:800;
+}
+.system-card i {
+    color:#087db5;
+    font-size:2rem;
+}
+.system-card ul { padding-left:20px; }
+.aircraft-panel {
+    background:white;
+    border-radius:18px;
+    padding:28px;
+    box-shadow:0 10px 30px #09294b20;
+    margin-bottom:30px;
+}
+.aircraft-panel img {
+    width:100%;
+    height:330px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 8px 22px #06142655;
+    transition:.4s;
+}
+.aircraft-panel img:hover { transform:scale(1.02); }
+.highlight {
+    background:#dff4ff;
+    border-left:5px solid #078bc7;
+    padding:18px;
+    border-radius:8px;
+}
+.process {
+    background:#071629;
+    color:white;
+    padding:28px;
+    border-radius:15px;
+    box-shadow:0 8px 25px #0003;
+}
+.process h4 { color:var(--gold); }
+.process p { line-height:1.7; }
+footer {
+    background:#061426;
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+footer strong { color:var(--gold); }
+section { scroll-margin-top:90px; }
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="index.html">NIKHIL M KUMAR | AVIONICS</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#detailNavbar">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="detailNavbar">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="index.html">← Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About Avionics</a></li>
+<li class="nav-item"><a class="nav-link" href="#navigation">Navigation</a></li>
+<li class="nav-item"><a class="nav-link" href="#communication">Communication</a></li>
+<li class="nav-item"><a class="nav-link" href="#radar">Radar</a></li>
+<li class="nav-item"><a class="nav-link" href="#flight-control">Flight Control</a></li>
+<li class="nav-item"><a class="nav-link" href="#rafale">Rafale</a></li>
+<li class="nav-item"><a class="nav-link" href="#su57">Su-57</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero-detail">
+<div class="container">
+<span class="badge bg-info text-dark mb-3">AEROSPACE SYSTEMS REFERENCE</span>
+<h1>DETAILED AVIONICS SYSTEMS</h1>
+<p class="lead mt-3">
+Understanding the technologies, architecture and functions
+behind modern aircraft electronics.
+</p>
+<a href="index.html" class="btn btn-info btn-lg rounded-pill mt-3">
+<i class="bi bi-house"></i> Return to Main Page
+</a>
+</div>
+</header>
+
+<main class="container py-5">
+
+<!-- ABOUT SECTION: LINK TARGET -->
+<section class="mb-5" id="about">
+<h2 class="section-heading">1. About Avionics – Complete Guide</h2>
+
+<p>
+Avionics refers to the electronic systems used in aircraft and spacecraft.
+The term is derived from aviation electronics. It combines electronics,
+communication, navigation, computing, sensors and control technologies
+to support aircraft operation and flight safety.
+</p>
+
+<p>
+Modern aircraft rely on interconnected avionics systems. These systems
+collect information from sensors, process data through computers,
+communicate with other aircraft or ground stations and present relevant
+information to pilots through cockpit displays.
+</p>
+
+<h4 class="mt-4">What does avionics cover?</h4>
+<div class="row g-3 mt-2">
+<div class="col-md-6">
+<ul>
+<li>Aircraft navigation and positioning</li>
+<li>Radio and digital communication</li>
+<li>Radar and sensor technologies</li>
+<li>Flight control and fly-by-wire systems</li>
+<li>Cockpit displays and instrumentation</li>
+<li>Mission computers and data integration</li>
+</ul>
+</div>
+<div class="col-md-6">
+<ul>
+<li>Electronic warfare and defensive awareness</li>
+<li>Electro-optical and infrared sensors</li>
+<li>Air data and environmental sensing</li>
+<li>Aircraft warning and alerting systems</li>
+<li>Flight data recording</li>
+<li>Aircraft health monitoring and diagnostics</li>
+</ul>
+</div>
+</div>
+
+<div class="highlight mt-4">
+<strong>Core concept:</strong> Avionics is not simply a collection of
+electronic instruments. It is an integrated aircraft environment in which
+different systems exchange information to support the crew and aircraft.
+</div>
+</section>
+
+<!-- 2 NAVIGATION -->
+<section class="mb-5" id="navigation">
+<h2 class="section-heading">2. Aircraft Navigation Systems</h2>
+<p>
+Navigation systems determine or estimate an aircraft's position, direction
+and movement. They help the crew follow planned routes and understand
+the aircraft's geographical location.
+</p>
+
+<div class="row g-4">
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-globe"></i>
+<h4>GNSS / GPS</h4>
+<p>
+Global Navigation Satellite Systems provide position and timing
+information using signals from navigation satellites. An aircraft
+receiver processes these signals to support navigation.
+</p>
+<ul>
+<li>Position estimation</li>
+<li>Route guidance</li>
+<li>Time reference</li>
+<li>Integration with flight management systems</li>
+</ul>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-compass"></i>
+<h4>Inertial Navigation System</h4>
+<p>
+An Inertial Navigation System estimates movement and orientation using
+inertial sensors. It can continue providing navigation estimates without
+depending continuously on external satellite signals.
+</p>
+<ul>
+<li>Gyroscopes</li>
+<li>Accelerometers</li>
+<li>Navigation computer</li>
+<li>Position and attitude estimation</li>
+</ul>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-broadcast"></i>
+<h4>Radio Navigation</h4>
+<p>
+Radio navigation aids provide information that helps aircraft determine
+their position or follow a route. Examples include VOR, DME and
+instrument landing system equipment.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-map"></i>
+<h4>Flight Management System</h4>
+<p>
+The Flight Management System helps manage route information, navigation
+data and selected performance calculations. It presents information to
+the flight crew through cockpit interfaces.
+</p>
+</div></div>
+</div>
+</section>
+
+<!-- 3 COMMUNICATION -->
+<section class="mb-5" id="communication">
+<h2 class="section-heading">3. Aircraft Communication Systems</h2>
+<p>
+Aircraft communication systems enable information exchange between
+aircraft, air traffic control, crew members and authorised ground stations.
+</p>
+
+<div class="row g-4">
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-mic"></i>
+<h4>VHF Communication</h4>
+<p>
+Very High Frequency radio is widely used for voice communication between
+aircraft and air traffic control over line-of-sight distances.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-broadcast-pin"></i>
+<h4>HF Communication</h4>
+<p>
+High Frequency communication can support longer-distance radio links,
+including communication over areas where VHF coverage is limited.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-chat-square-text"></i>
+<h4>Digital Data Communication</h4>
+<p>
+Digital data links can exchange messages and operational information
+between aircraft and authorised ground systems.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-headset"></i>
+<h4>Intercom Systems</h4>
+<p>
+Aircraft intercom systems support communication between crew members
+and selected onboard communication stations.
+</p>
+</div></div>
+</div>
+</section>
+
+<!-- 4 RADAR -->
+<section class="mb-5" id="radar">
+<h2 class="section-heading">4. Aircraft Radar Systems</h2>
+<p>
+Radar stands for Radio Detection and Ranging. It transmits radio-frequency
+energy and processes received signals to provide information about objects
+or environmental conditions.
+</p>
+
+<div class="row g-4">
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-radar"></i>
+<h4>Pulse-Doppler Radar</h4>
+<p>
+Pulse-Doppler radar uses transmitted pulses and Doppler processing.
+It can provide information about detected objects and their relative motion.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-broadcast-pin"></i>
+<h4>AESA Radar</h4>
+<p>
+Active Electronically Scanned Array radar uses multiple transmit/receive
+modules. Its beam direction can be electronically controlled.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-cloud-rain"></i>
+<h4>Weather Radar</h4>
+<p>
+Weather radar helps flight crews identify precipitation and observe
+weather patterns that may influence flight planning.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-cpu"></i>
+<h4>Radar Signal Processing</h4>
+<p>
+Radar processing systems interpret received signals and prepare
+information for display or integration with other aircraft systems.
+</p>
+</div></div>
+</div>
+
+<div class="highlight mt-4">
+<strong>AESA concept:</strong> An AESA antenna contains many individual
+transmit/receive modules. This architecture supports electronic beam
+steering and flexible radar operation. Specific performance characteristics
+vary by aircraft and radar design.
+</div>
+</section>
+
+<!-- 5 FLIGHT CONTROL -->
+<section class="mb-5" id="flight-control">
+<h2 class="section-heading">5. Flight Control Systems</h2>
+<p>
+Flight control avionics connects pilot commands, aircraft sensors and
+control computers. These systems support the aircraft's response to
+pilot inputs and changing flight conditions.
+</p>
+
+<div class="row g-4">
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-sliders"></i>
+<h4>Fly-by-Wire</h4>
+<p>
+Fly-by-wire replaces or supplements conventional mechanical control
+connections with electronic signalling and control computers.
+Pilot inputs are interpreted by the flight-control system.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-cpu"></i>
+<h4>Flight Control Computer</h4>
+<p>
+The flight control computer processes pilot commands and aircraft
+sensor information to support the aircraft's control architecture.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-speedometer"></i>
+<h4>Air Data Computer</h4>
+<p>
+An air data computer processes measurements from air data sensors
+to calculate parameters such as airspeed and altitude.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-arrow-left-right"></i>
+<h4>Redundancy</h4>
+<p>
+Safety-oriented avionics architectures may use redundant computers,
+sensors and power arrangements to improve reliability.
+</p>
+</div></div>
+</div>
+</section>
+
+<!-- 6 COCKPIT -->
+<section class="mb-5" id="cockpit">
+<h2 class="section-heading">6. Cockpit Display and Instrumentation</h2>
+<p>
+Cockpit display systems present aircraft information in a readable
+format so that pilots can monitor flight conditions and aircraft systems.
+</p>
+
+<div class="row g-4">
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-display"></i>
+<h4>Primary Flight Display</h4>
+<p>
+The Primary Flight Display presents important flight information such
+as attitude, airspeed, altitude and heading.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-window"></i>
+<h4>Multi-Function Display</h4>
+<p>
+Multi-Function Displays allow selected navigation, system status,
+weather and other information to be presented on configurable screens.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-eyeglasses"></i>
+<h4>Head-Up Display</h4>
+<p>
+A Head-Up Display projects selected flight information into the pilot's
+forward field of view, helping reduce the need to look down at instruments.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-bell"></i>
+<h4>Alerting Systems</h4>
+<p>
+Cockpit alerting systems communicate selected warnings, cautions and
+status messages to the crew.
+</p>
+</div></div>
+</div>
+</section>
+
+<!-- 7 ELECTRO OPTICAL -->
+<section class="mb-5" id="electro-optical">
+<h2 class="section-heading">7. Electro-Optical and Infrared Systems</h2>
+<div class="system-card">
+<p>
+Electro-optical and infrared systems use cameras, optical sensors and
+thermal imaging technology to provide information about the environment.
+Depending on the aircraft, they may support observation, navigation,
+situational awareness and other mission functions.
+</p>
+<ul>
+<li>Visible-light imaging</li>
+<li>Infrared sensing</li>
+<li>Thermal image presentation</li>
+<li>Sensor data integration</li>
+</ul>
+</div>
+</section>
+
+<!-- 8 EW -->
+<section class="mb-5" id="electronic-warfare">
+<h2 class="section-heading">8. Electronic Warfare and Defensive Awareness</h2>
+<div class="system-card">
+<p>
+Electronic warfare avionics concerns the use and management of the
+electromagnetic environment. Publicly described aircraft systems may
+include electromagnetic warning, defensive awareness and electronic
+protection functions.
+</p>
+<ul>
+<li>Electromagnetic environment awareness</li>
+<li>Warning and alert presentation</li>
+<li>Electronic protection functions</li>
+<li>Integration with mission information systems</li>
+</ul>
+<p class="text-muted mb-0">
+This is an educational overview. Detailed operational techniques and
+system-specific employment procedures are outside the scope of this guide.
+</p>
+</div>
+</section>
+
+<!-- 9 MISSION COMPUTERS -->
+<section class="mb-5" id="mission-computers">
+<h2 class="section-heading">9. Mission Computers and Data Integration</h2>
+<div class="system-card">
+<p>
+Modern aircraft contain many electronic subsystems. Mission computers
+and data integration architectures help coordinate information from
+sensors, navigation equipment, communications and aircraft monitoring systems.
+</p>
+<p>
+The goal is to present relevant information to the crew in a consistent
+and understandable way. Integration can also reduce the need for pilots
+to interpret information from isolated instruments.
+</p>
+<h4>Important functions</h4>
+<ul>
+<li>Receiving information from connected avionics systems</li>
+<li>Processing and organising selected data</li>
+<li>Supporting system coordination</li>
+<li>Presenting relevant information through cockpit displays</li>
+<li>Supporting mission and flight management functions</li>
+</ul>
+</div>
+</section>
+
+<!-- 10 AIR DATA AND WARNING -->
+<section class="mb-5" id="air-data">
+<h2 class="section-heading">10. Air Data, Warning and Recording Systems</h2>
+
+<div class="row g-4">
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-speedometer2"></i>
+<h4>Air Data Systems</h4>
+<p>
+Air data systems use measurements from aircraft sensors to provide
+parameters such as airspeed, altitude and air temperature.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-exclamation-triangle"></i>
+<h4>Aircraft Warning Systems</h4>
+<p>
+Warning systems monitor selected aircraft conditions and provide
+alerts to help the crew recognise situations requiring attention.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-database"></i>
+<h4>Flight Data Recorder</h4>
+<p>
+Flight data recorders preserve selected aircraft operating parameters
+for safety investigation and technical analysis.
+</p>
+</div></div>
+
+<div class="col-md-6"><div class="system-card">
+<i class="bi bi-heart-pulse"></i>
+<h4>Aircraft Health Monitoring</h4>
+<p>
+Health monitoring systems collect selected equipment and component
+information to support maintenance and technical assessment.
+</p>
+</div></div>
+</div>
+</section>
+
+<!-- 11 RAFALE -->
+<section class="mb-5" id="rafale">
+<h2 class="section-heading">11. Avionics of the Dassault Rafale</h2>
+
+<div class="aircraft-panel">
+<img
+src="https://commons.wikimedia.org/wiki/Special:FilePath/Dassault_Rafale_B_2.jpg?width=1200"
+alt="Dassault Rafale aircraft">
+
+<h3 class="mt-4">Dassault Rafale – France</h3>
+<p>
+The Rafale is a multirole combat aircraft developed by Dassault Aviation.
+Its avionics architecture combines navigation, radar, communication,
+electronic warfare, electro-optical sensing and mission management.
+</p>
+
+<div class="row g-3">
+<div class="col-md-6"><div class="highlight">
+<strong>RBE2 AESA:</strong>
+The RBE2 family includes an active electronically scanned array radar
+variant used on the Rafale.
+</div></div>
+
+<div class="col-md-6"><div class="highlight">
+<strong>SPECTRA:</strong>
+An integrated electronic warfare and defensive systems suite.
+</div></div>
+
+<div class="col-md-6"><div class="highlight">
+<strong>Front-sector optronics:</strong>
+An electro-optical sensor system used as part of the aircraft's
+sensor architecture.
+</div></div>
+
+<div class="col-md-6"><div class="highlight">
+<strong>Mission computer architecture:</strong>
+Coordinates information and supports integration of aircraft
+avionics functions.
+</div></div>
+</div>
+
+<p class="mt-4">
+The Rafale's avionics illustrate how different electronic systems
+can be integrated into a common aircraft architecture.
+</p>
+<a href="https://www.dassault-aviation.com/" target="_blank" class="btn btn-primary rounded-pill">
+Dassault Aviation Official Website
+</a>
+</div>
+</section>
+
+<!-- 12 SU57 -->
+<section class="mb-5" id="su57">
+<h2 class="section-heading">12. Avionics of the Sukhoi Su-57</h2>
+
+<div class="aircraft-panel">
+<img
+src="https://commons.wikimedia.org/wiki/Special:FilePath/Sukhoi_Su-57_RF-81775_Army-2022.jpg"
+alt="Sukhoi Su-57 fifth-generation fighter aircraft"
+loading="eager">
+
+<h3 class="mt-4">Sukhoi Su-57 – Russia</h3>
+<p>
+The Su-57 is a fifth-generation fighter aircraft developed by Sukhoi.
+Its publicly described avionics include radar, electro-optical sensing,
+navigation, communications and integrated information systems.
+</p>
+
+<div class="row g-3">
+<div class="col-md-6"><div class="highlight">
+<strong>N036 Byelka:</strong>
+A publicly identified radar family associated with the Su-57.
+</div></div>
+
+<div class="col-md-6"><div class="highlight">
+<strong>Sh-121:</strong>
+A designation used for the aircraft's integrated radar complex.
+</div></div>
+
+<div class="col-md-6"><div class="highlight">
+<strong>101KS Atoll:</strong>
+A family designation associated with electro-optical and infrared
+aircraft systems.
+</div></div>
+
+<div class="col-md-6"><div class="highlight">
+<strong>Integrated avionics:</strong>
+Combines information from different aircraft electronic systems
+for crew awareness and aircraft operation.
+</div></div>
+</div>
+
+<p class="mt-4">
+Public information about some Su-57 subsystems is limited. The
+descriptions here are therefore a general educational overview.
+</p>
+
+<p class="small text-muted">
+Image: Boevaya mashina /
+<a href="https://commons.wikimedia.org/wiki/File:Sukhoi_Su-57_RF-81775_Army-2022.jpg" target="_blank">Wikimedia Commons</a>,
+CC BY-SA 3.0.
+</p>
+</div>
+</section>
+
+<!-- 13 INTEGRATION -->
+<section class="mb-5" id="integration">
+<h2 class="section-heading">13. How Avionics Systems Work Together</h2>
+
+<div class="process">
+<h4>Conceptual Avionics Information Flow</h4>
+<p><i class="bi bi-1-circle"></i> Sensors collect aircraft and environmental information.</p>
+<p><i class="bi bi-2-circle"></i> Avionics computers process and organise the information.</p>
+<p><i class="bi bi-3-circle"></i> Integrated systems exchange relevant data.</p>
+<p><i class="bi bi-4-circle"></i> Cockpit displays present information to the crew.</p>
+<p class="mb-0"><i class="bi bi-5-circle"></i> The crew uses the information to monitor and manage the flight.</p>
+</div>
+</section>
+
+<!-- 14 CAREER -->
+<section class="mb-5" id="careers">
+<h2 class="section-heading">14. Career Opportunities in Avionics</h2>
+
+<div class="row g-4">
+<div class="col-md-4"><div class="system-card">
+<h4>Avionics Engineer</h4>
+<p>Works with aircraft electronic systems, integration and testing.</p>
+</div></div>
+
+<div class="col-md-4"><div class="system-card">
+<h4>Embedded Systems Engineer</h4>
+<p>Works with embedded computing, software and electronic interfaces.</p>
+</div></div>
+
+<div class="col-md-4"><div class="system-card">
+<h4>Aircraft Maintenance Engineer</h4>
+<p>Works in approved aircraft maintenance environments within the relevant licensing framework.</p>
+</div></div>
+
+<div class="col-md-4"><div class="system-card">
+<h4>Systems Integration Engineer</h4>
+<p>Works with the interaction of multiple aircraft subsystems.</p>
+</div></div>
+
+<div class="col-md-4"><div class="system-card">
+<h4>Test and Validation Engineer</h4>
+<p>Supports verification, testing and documentation of engineering systems.</p>
+</div></div>
+
+<div class="col-md-4"><div class="system-card">
+<h4>Quality Engineer</h4>
+<p>Supports quality processes, inspection and engineering compliance.</p>
+</div></div>
+</div>
+</section>
+
+<!-- 15 REFERENCES -->
+<section class="mb-5" id="references">
+<h2 class="section-heading">15. Further Reading and References</h2>
+<div class="system-card">
+<ul>
+<li><a href="https://www.faa.gov/" target="_blank">Federal Aviation Administration (FAA)</a></li>
+<li><a href="https://www.easa.europa.eu/" target="_blank">European Union Aviation Safety Agency (EASA)</a></li>
+<li><a href="https://www.icao.int/" target="_blank">International Civil Aviation Organization (ICAO)</a></li>
+<li><a href="https://www.dassault-aviation.com/" target="_blank">Dassault Aviation – Official Website</a></li>
+<li><a href="https://www.sukhoi.org/" target="_blank">Sukhoi – Official Website</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Sukhoi_Su-57_RF-81775_Army-2022.jpg" target="_blank">Su-57 Photograph – Wikimedia Commons</a></li>
+</ul>
+</div>
+</section>
+
+<!-- RETURN HOME -->
+<section class="text-center py-4">
+<h2 class="section-heading">Explore the Main Avionics Project</h2>
+<p>Return to the home page to explore avionics categories and aircraft profiles.</p>
+<a href="index.html" class="btn btn-primary btn-lg rounded-pill px-5">
+<i class="bi bi-arrow-left"></i> Back to Main Page
+</a>
+</section>
+
+</main>
+
+<footer>
+<p class="mb-1">Created by <strong>Nikhil M Kumar</strong></p>
+<p class="mb-0">Aerospace Engineering | Avionics | Aircraft Systems</p>
+<p class="small mt-2">Educational project using publicly available information.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
